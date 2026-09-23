@@ -1,0 +1,10 @@
+{
+  "name": "Who Owns What - Smart Family Inventory",
+  "description": "AI-powered household inventory and item organizer with instant camera object recognition, owner tagging (kids, parents, shared), room storage locations, duplicate search, and shared spreadsheet export.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

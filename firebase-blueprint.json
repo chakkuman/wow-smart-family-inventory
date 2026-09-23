@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "inventoryItem": {
+      "title": "Inventory Item",
+      "description": "An organized item in the household with owner, room storage location, cost, notes, and tags",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the item"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name or title of the item identified by user or AI",
+          "maxLength": 200
+        },
+        "owner": {
+          "type": "string",
+          "description": "Owner of the item, e.g. Kid 1, Kid 2, Parent 1, Parent 2, Grandparents, or Common / Shared",
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "description": "Category folder, e.g. Toys, Electronics, Clothing, Kitchen, Books, Tools, Sports",
+          "maxLength": 100
+        },
+        "location": {
+          "type": "string",
+          "description": "Room and precise spot where stored in home, e.g. Living Room Shelf, Kid 1 Closet",
+          "maxLength": 200
+        },
+        "cost": {
+          "type": "number",
+          "description": "Estimated or purchase cost in dollars"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Count of items"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or instructions",
+          "maxLength": 1000
+        },
+        "tags": {
+          "type": "string",
+          "description": "Comma-separated keywords or sub-tags",
+          "maxLength": 500
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Data URL or photo URL representing item",
+          "maxLength": 500000
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last update"
+        }
+      },
+      "required": ["name", "owner", "category", "location"]
+    },
+    "familyMember": {
+      "title": "Family Member",
+      "description": "A person in the household or shared group",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Member identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name e.g. Leo (Kid 1), Mom (Parent 1)",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "description": "Role: kid, parent, grandparent, or common",
+          "maxLength": 50
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Emoji avatar icon",
+          "maxLength": 50
+        },
+        "color": {
+          "type": "string",
+          "description": "Badge theme color",
+          "maxLength": 50
+        }
+      },
+      "required": ["name", "role"]
+    },
+    "storageLocation": {
+      "title": "Storage Location",
+      "description": "Preset home storage location",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Location identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Location name e.g. Living Room TV Cabinet",
+          "maxLength": 100
+        },
+        "room": {
+          "type": "string",
+          "description": "Parent room e.g. Living Room, Garage, Bedroom",
+          "maxLength": 100
+        }
+      },
+      "required": ["name"]
+    }
+  },
+  "firestore": {
+    "/items/{itemId}": {
+      "schema": "inventoryItem",
+      "description": "Collection of all family items synced across devices"
+    },
+    "/members/{memberId}": {
+      "schema": "familyMember",
+      "description": "Configured family members"
+    },
+    "/locations/{locationId}": {
+      "schema": "storageLocation",
+      "description": "Configured home storage locations"
+    }
+  }
+}

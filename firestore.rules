@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidItem(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 200 &&
+             data.owner is string && data.owner.size() > 0 && data.owner.size() <= 100 &&
+             data.category is string && data.category.size() > 0 && data.category.size() <= 100 &&
+             data.location is string && data.location.size() > 0 && data.location.size() <= 200;
+    }
+
+    match /items/{itemId} {
+      allow read: if true;
+      allow create, update: if isValidItem(request.resource.data);
+      allow delete: if true;
+    }
+
+    match /members/{memberId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.name is string && request.resource.data.name.size() <= 100;
+      allow delete: if true;
+    }
+
+    match /locations/{locationId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.name is string && request.resource.data.name.size() <= 100;
+      allow delete: if true;
+    }
+
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+  }
+}
