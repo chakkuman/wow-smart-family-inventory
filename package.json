@@ -4,15 +4,27 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "dev": "ng build --configuration development && tsc -p tsconfig.server.json && node server.ts",
+    "build": "ng build && tsc -p tsconfig.server.json",
     "start": "node server.ts",
-    "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "preview": "node server.ts",
+    "clean": "rm -rf dist .angular",
+    "lint": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit"
   },
   "dependencies": {
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/compiler-cli": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/forms": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
     "@google/genai": "^2.4.0",
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "@tailwindcss/postcss": "4.3.5",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
     "canvas-confetti": "^1.9.4",
@@ -21,9 +33,14 @@
     "firebase": "^12.19.0",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "postcss": "^8.5.35",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "vite": "^8.3.0"
+    "reflect-metadata": "0.2.2",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.9.1",
+    "vite": "^8.3.0",
+    "zone.js": "0.16.4"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
@@ -35,6 +52,6 @@
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2"
+    "typescript": "6.0.3"
   }
 }

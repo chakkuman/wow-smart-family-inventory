@@ -2,12 +2,17 @@
   "entities": {
     "inventoryItem": {
       "title": "Inventory Item",
-      "description": "An organized item in the household with owner, room storage location, cost, notes, and tags",
+      "description": "An organized item in the household with home ID, owner, room storage location, cost, notes, and tags",
       "type": "object",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier of the item"
+        },
+        "homeId": {
+          "type": "string",
+          "description": "Unique ID of the home/family space this item belongs to",
+          "maxLength": 100
         },
         "name": {
           "type": "string",
@@ -72,10 +77,20 @@
           "type": "string",
           "description": "Member identifier"
         },
+        "homeId": {
+          "type": "string",
+          "description": "Home or family space this member belongs to",
+          "maxLength": 100
+        },
         "name": {
           "type": "string",
           "description": "Display name e.g. Leo (Kid 1), Mom (Parent 1)",
           "maxLength": 100
+        },
+        "shortLabel": {
+          "type": "string",
+          "description": "Short nickname or chip title",
+          "maxLength": 50
         },
         "role": {
           "type": "string",
@@ -87,49 +102,121 @@
           "description": "Emoji avatar icon",
           "maxLength": 50
         },
-        "color": {
+        "badgeBg": {
           "type": "string",
-          "description": "Badge theme color",
+          "description": "Badge background color class",
+          "maxLength": 50
+        },
+        "badgeText": {
+          "type": "string",
+          "description": "Badge text color class",
+          "maxLength": 50
+        },
+        "accentBorder": {
+          "type": "string",
+          "description": "Border highlight class",
           "maxLength": 50
         }
       },
       "required": ["name", "role"]
     },
-    "storageLocation": {
-      "title": "Storage Location",
-      "description": "Preset home storage location",
+    "household": {
+      "title": "Household / Family Home",
+      "description": "A specific home or family space with access code/passphrase for family members to log in and sync",
       "type": "object",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Location identifier"
+          "description": "Unique home ID"
         },
         "name": {
           "type": "string",
-          "description": "Location name e.g. Living Room TV Cabinet",
+          "description": "Name of home e.g. Main Residence, Lake Vacation House, Mom's Apartment",
           "maxLength": 100
         },
-        "room": {
+        "accessCode": {
           "type": "string",
-          "description": "Parent room e.g. Living Room, Garage, Bedroom",
+          "description": "Simple 4-8 character PIN/passcode to join or log in on family devices",
           "maxLength": 100
+        },
+        "ownerEmail": {
+          "type": "string",
+          "description": "Optional email of creator or admin",
+          "maxLength": 100
+        },
+        "icon": {
+          "type": "string",
+          "description": "Home icon emoji e.g. 🏡, 🏖️, 🏢",
+          "maxLength": 50
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
         }
       },
-      "required": ["name"]
+      "required": ["name", "accessCode"]
+    },
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Local/synced user identity with name, role, and joined homes",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "User profile ID or device ID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Name of the person using this device",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "description": "Role in family: parent, kid, grandparent",
+          "maxLength": 50
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Chosen emoji avatar",
+          "maxLength": 50
+        },
+        "activeHomeId": {
+          "type": "string",
+          "description": "Currently active home ID being managed",
+          "maxLength": 100
+        },
+        "joinedHomeIds": {
+          "type": "array",
+          "description": "List of home IDs this user belongs to"
+        }
+      },
+      "required": ["displayName"]
     }
   },
   "firestore": {
+    "/households/{homeId}": {
+      "schema": "household",
+      "description": "Homes / family spaces with access code for multi-home management"
+    },
+    "/households/{homeId}/items/{itemId}": {
+      "schema": "inventoryItem",
+      "description": "Inventory items scoped to this household"
+    },
+    "/households/{homeId}/members/{memberId}": {
+      "schema": "familyMember",
+      "description": "Custom family members customized for this home"
+    },
     "/items/{itemId}": {
       "schema": "inventoryItem",
-      "description": "Collection of all family items synced across devices"
+      "description": "Root items collection with homeId field for legacy and global sync"
     },
     "/members/{memberId}": {
       "schema": "familyMember",
-      "description": "Configured family members"
+      "description": "Root members collection with homeId field"
     },
-    "/locations/{locationId}": {
-      "schema": "storageLocation",
-      "description": "Configured home storage locations"
+    "/users/{userId}": {
+      "schema": "userProfile",
+      "description": "User profiles and configured homes"
     }
   }
 }
