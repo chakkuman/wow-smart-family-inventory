@@ -524,13 +524,16 @@ export class FirebaseInventoryService {
     imageBase64: string,
     existingItems: InventoryItem[],
     familyMembers: FamilyMember[]
-  ): Promise<{ success: boolean; data?: AiIdentifyData }> {
+  ): Promise<{ success: boolean; data?: AiIdentifyData; error?: string }> {
+    const mimeMatch = /^data:([^;]+);base64,/i.exec(imageBase64);
+    const detectedMimeType = mimeMatch?.[1] || 'image/jpeg';
+
     const res = await fetch('/api/identify-item', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         imageBase64,
-        mimeType: 'image/jpeg',
+        mimeType: detectedMimeType,
         existingItems: existingItems.map((i) => ({
           name: i.name,
           owner: i.owner,
@@ -544,7 +547,32 @@ export class FirebaseInventoryService {
         })),
       }),
     });
-    return res.json();
+
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      const text = await res.text();
+      throw new Error(`Server returned HTTP ${res.status}: ${text.slice(0, 120)}`);
+    }
+
+    const payload = (await res.json()) as {
+      success?: boolean;
+      data?: AiIdentifyData;
+      error?: string;
+      message?: string;
+    };
+
+    if (!res.ok) {
+      return {
+        success: false,
+        error: payload.error || payload.message || `Request failed with status ${res.status}`,
+      };
+    }
+
+    return {
+      success: Boolean(payload.success),
+      data: payload.data,
+      error: payload.error,
+    };
   }
 
   async searchDuplicateCheckWithAi(

@@ -32,6 +32,8 @@ export type IconName =
   | 'shield-alert'
   | 'key-round'
   | 'chevron-right'
+  | 'chevron-down'
+  | 'crop'
   | 'download'
   | 'copy'
   | 'filter'
@@ -195,6 +197,13 @@ export type IconName =
         }
         @case ('chevron-right') {
           <path d="m9 18 6-6-6-6" />
+        }
+        @case ('chevron-down') {
+          <path d="m6 9 6 6 6-6" />
+        }
+        @case ('crop') {
+          <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+          <path d="M18 22V8a2 2 0 0 0-2-2H2" />
         }
         @case ('download') {
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

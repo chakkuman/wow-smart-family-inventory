@@ -87,7 +87,16 @@ export interface AiSearchAnswer {
   speechText: string;
 }
 
-export interface AiIdentifyData {
+export interface AiDuplicateAnalysis {
+  alreadyExists: boolean;
+  matchingItemNames: string[];
+  existingCount: number;
+  message: string;
+}
+
+export type AiItemSizeTier = 'large' | 'medium' | 'small';
+
+export interface AiIdentifiedItem {
   name?: string;
   category?: string;
   suggestedCategory?: string;
@@ -97,12 +106,15 @@ export interface AiIdentifyData {
   quantity?: number;
   tags?: string[];
   shortDescription?: string;
+  priorityRank?: number;
+  sizeTier?: AiItemSizeTier;
+  box_2d?: number[];
+  duplicateAnalysis?: AiDuplicateAnalysis;
+}
+
+export interface AiIdentifyData extends AiIdentifiedItem {
+  items?: AiIdentifiedItem[];
+  sceneSummary?: string;
   notice?: string;
   isAiFallback?: boolean;
-  duplicateAnalysis?: {
-    alreadyExists: boolean;
-    matchingItemNames: string[];
-    existingCount: number;
-    message: string;
-  };
 }
